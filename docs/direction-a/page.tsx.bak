@@ -1,0 +1,418 @@
+/**
+ * The dashboard: the day's call queue, then the orders behind it.
+ *
+ * Reads only from SQLite, never from ShopDeck - sync is the only thing that
+ * talks to the MCP server. Filters live in the URL, so every view is linkable
+ * and the page needs no client-side state.
+ */
+import Link from 'next/link';
+
+import { connectionStatus } from '../src/auth-flow';
+import { getRepo } from '../src/db/index';
+import { CONFIRMATION_STATUSES } from '../src/db/schema';
+import type { OrderFilters } from '../src/db/orders-repo';
+import { formatMoney, formatRelative, formatTimestamp, today } from '../src/dates';
+import { disconnectAction, syncNowAction } from './actions';
+import {
+  Attempts,
+  ConfirmationBadge,
+  HourChart,
+  PaymentBadge,
+  StatCard,
+  StatusBadge,
+} from './_components/ui';
+
+export const dynamic = 'force-dynamic';
+
+const PAGE_SIZE = 100;
+const SETTLED = new Set(['confirmed', 'cancelled', 'duplicate']);
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+function one(params: SearchParams, key: string): string | undefined {
+  const value = params[key];
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  return trimmed === '' ? undefined : trimmed;
+}
+
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const params = await searchParams;
+  const repo = getRepo();
+
+  // An absent date means "today"; an empty one means the seller chose all dates.
+  const date = params['date'] === undefined ? today() : one(params, 'date');
+  const filters: OrderFilters = {
+    ...(date ? { date } : {}),
+    ...(one(params, 'status') ? { status: one(params, 'status')! } : {}),
+    ...(one(params, 'payment') ? { paymentMode: one(params, 'payment')! } : {}),
+    ...(one(params, 'confirmation') ? { confirmationStatus: one(params, 'confirmation')! } : {}),
+    ...(one(params, 'q') ? { search: one(params, 'q')! } : {}),
+  };
+
+  const page = Math.max(1, Number(one(params, 'page') ?? '1') || 1);
+  const stats = repo.stats(filters);
+  const total = repo.countOrders(filters);
+  const orders = repo.listOrders(filters, PAGE_SIZE, (page - 1) * PAGE_SIZE);
+  const facets = repo.facets();
+  const lastRun = repo.lastSyncRun();
+  const totalEverywhere = repo.countOrders();
+  const hours = repo.ordersByHour(filters);
+  const cities = repo.topCities(filters);
+  const connection = connectionStatus();
+  const authError = one(params, 'auth_error');
+  const justConnected = one(params, 'connected');
+
+  const busiest = hours.reduce((best, entry) => (entry.orders > best.orders ? entry : best), hours[0]!);
+  const average = stats.orders > 0 ? stats.totalValue / stats.orders : 0;
+  const cityPeak = Math.max(1, ...cities.map((city) => city.orders));
+
+  const query = (overrides: Record<string, string>) => {
+    const next = new URLSearchParams();
+    if (date) next.set('date', date);
+    else if (params['date'] !== undefined) next.set('date', '');
+    for (const key of ['status', 'payment', 'confirmation', 'q'] as const) {
+      const value = one(params, key);
+      if (value) next.set(key, value);
+    }
+    for (const [key, value] of Object.entries(overrides)) {
+      if (value === '') next.delete(key);
+      else next.set(key, value);
+    }
+    const text = next.toString();
+    return text ? `/?${text}` : '/';
+  };
+
+  const periodLabel = date
+    ? date === today()
+      ? 'Orders today'
+      : `Orders on ${date}`
+    : 'Orders, all dates';
+
+  return (
+    <>
+      <header className="topbar">
+        <h1>Order confirmation</h1>
+        <div className="spacer" />
+        <div className="sync-line">
+          {lastRun ? (
+            <>
+              Synced {formatRelative(lastRun.finished_at ?? lastRun.started_at)}
+              {lastRun.ok ? '' : ' — failed'}
+              <br />
+              {lastRun.orders_seen} seen · {lastRun.mode}
+            </>
+          ) : (
+            <>
+              Never synced
+              <br />
+              press Sync now
+            </>
+          )}
+        </div>
+        <form action={syncNowAction}>
+          <button className="btn btn-primary" type="submit">
+            Sync now
+          </button>
+        </form>
+      </header>
+
+      {authError ? (
+        <p className="banner banner-error">
+          <strong>Could not connect to ShopDeck.</strong> {authError}
+        </p>
+      ) : null}
+
+      {justConnected === '1' ? (
+        <p className="banner banner-ok">
+          <strong>Connected to ShopDeck.</strong> Press Sync now to pull your orders in
+        </p>
+      ) : null}
+
+      {justConnected === 'already' ? (
+        <p className="banner banner-ok">
+          <strong>Already connected.</strong> Nothing to do
+        </p>
+      ) : null}
+
+      {!connection.configured ? (
+        <section className="connect-card">
+          <div>
+            <h2>ShopDeck is not configured</h2>
+            <p>{connection.problem ?? 'Set SHOPDECK_MCP_URL in .env'}</p>
+          </div>
+        </section>
+      ) : connection.manualAuth ? null : connection.connected ? (
+        <section className="connect-card connect-card-ok">
+          <div>
+            <h2>Connected to ShopDeck</h2>
+            <p>
+              {connection.serverUrl}
+              {connection.authorisedAt ? ` · authorised ${formatRelative(connection.authorisedAt)}` : ''}
+            </p>
+          </div>
+          <form action={disconnectAction}>
+            <button className="btn" type="submit">
+              Disconnect
+            </button>
+          </form>
+        </section>
+      ) : (
+        <section className="connect-card">
+          <div>
+            <h2>Connect your ShopDeck account</h2>
+            <p>Sign in at ShopDeck and approve. Until then this shows sample data</p>
+          </div>
+          <a className="btn btn-primary" href="/api/auth/start">
+            Connect ShopDeck
+          </a>
+        </section>
+      )}
+
+      {lastRun?.mode === 'mock' ? (
+        <p className="banner">
+          <strong>Sample data.</strong> Replayed from discovery samples, with invented fields and
+          masked customers{connection.connected ? ' — press Sync now for your real orders' : ''}
+        </p>
+      ) : null}
+
+      {lastRun && !lastRun.ok ? (
+        <p className="banner banner-error">
+          <strong>Last sync failed.</strong> {lastRun.error ?? 'No error recorded'}
+        </p>
+      ) : null}
+
+      <section className="cards">
+        <StatCard
+          label={periodLabel}
+          value={stats.orders}
+          sub={`${stats.cod} COD · ${stats.prepaid} prepaid`}
+        />
+        <StatCard
+          label="Still to call"
+          value={stats.pendingConfirmation}
+          sub={stats.orders > 0 ? `of ${stats.orders} orders` : 'nothing waiting'}
+          accent
+        />
+        <StatCard
+          label="Confirmed"
+          value={stats.confirmed}
+          sub={`${stats.cancelled} cancelled or RTO at ShopDeck`}
+        />
+        <StatCard
+          label="Order value"
+          value={formatMoney(stats.totalValue)}
+          sub={average > 0 ? `${formatMoney(average)} average` : undefined}
+        />
+      </section>
+
+      <section className="day">
+        <div className="panel">
+          <h2>When the orders came in</h2>
+          <p className="panel-note">
+            {busiest && busiest.orders > 0
+              ? `Busiest hour ${String(busiest.hour).padStart(2, '0')}:00 with ${busiest.orders} orders`
+              : 'No orders in this view yet'}
+          </p>
+          <HourChart hours={hours} />
+          <div className="chart-legend">
+            <span>
+              <i className="swatch swatch-pending" /> Still to call
+            </span>
+            <span>
+              <i className="swatch swatch-total" /> Settled
+            </span>
+          </div>
+        </div>
+
+        <div className="panel">
+          <h2>Where they are going</h2>
+          <p className="panel-note">Busiest delivery cities</p>
+          <div className="city-list">
+            {cities.length === 0 ? (
+              <p className="panel-note">No cities in this view yet</p>
+            ) : (
+              cities.map((city) => (
+                <div className="city-row" key={city.city}>
+                  <span className="name">{city.city}</span>
+                  <span className="count">{city.orders}</span>
+                  <span className="city-bar">
+                    <span style={{ width: `${(city.orders / cityPeak) * 100}%` }} />
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
+
+      <form className="filters" method="get">
+        <div className="field">
+          <label htmlFor="date">Date</label>
+          <select id="date" name="date" defaultValue={date ?? ''}>
+            <option value="">All dates</option>
+            {!facets.dates.includes(today()) ? <option value={today()}>{today()} (today)</option> : null}
+            {facets.dates.map((value) => (
+              <option key={value} value={value}>
+                {value}
+                {value === today() ? ' (today)' : ''}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="status">ShopDeck status</label>
+          <select id="status" name="status" defaultValue={one(params, 'status') ?? ''}>
+            <option value="">Any</option>
+            {facets.statuses.map((value) => (
+              <option key={value} value={value}>
+                {value.replace(/_/g, ' ')}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="payment">Payment</label>
+          <select id="payment" name="payment" defaultValue={one(params, 'payment') ?? ''}>
+            <option value="">Any</option>
+            {facets.paymentModes.map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="confirmation">Confirmation</label>
+          <select id="confirmation" name="confirmation" defaultValue={one(params, 'confirmation') ?? ''}>
+            <option value="">Any</option>
+            {CONFIRMATION_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field" style={{ flex: '1 1 200px' }}>
+          <label htmlFor="q">Search</label>
+          <input
+            id="q"
+            name="q"
+            placeholder="Order, phone, name or city"
+            defaultValue={one(params, 'q') ?? ''}
+          />
+        </div>
+        <button className="btn btn-primary" type="submit">
+          Apply
+        </button>
+        <Link className="btn" href="/">
+          Clear
+        </Link>
+      </form>
+
+      <div className="table-wrap">
+        {orders.length === 0 ? (
+          <div className="empty">
+            <p>No orders match these filters</p>
+            {totalEverywhere > 0 && date ? (
+              <p>
+                {totalEverywhere} order(s) stored.{' '}
+                <Link href={query({ date: '' })}>Show all dates</Link>
+                {facets.dates[0] && facets.dates[0] !== date ? (
+                  <>
+                    {' '}
+                    or jump to <Link href={query({ date: facets.dates[0] })}>{facets.dates[0]}</Link>
+                  </>
+                ) : null}
+              </p>
+            ) : (
+              <p>Press Sync now to pull orders in</p>
+            )}
+          </div>
+        ) : (
+          <>
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Placed</th>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>City</th>
+                  <th>Payment</th>
+                  <th className="num">Amount</th>
+                  <th>ShopDeck status</th>
+                  <th>Confirmation</th>
+                  <th>Calls</th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((order) => (
+                  <tr key={order.order_id}>
+                    <td>
+                      <Link href={`/orders/${encodeURIComponent(order.order_id)}`}>
+                        {order.order_number ?? order.order_id}
+                      </Link>
+                      {order.order_number ? (
+                        <div className="sub-line mono">{order.order_id}</div>
+                      ) : null}
+                    </td>
+                    <td>{formatTimestamp(order.created_at)}</td>
+                    <td>{order.customer_name ?? '—'}</td>
+                    <td>
+                      {order.customer_phone ? (
+                        // A tel: link, because the number is the whole point of
+                        // this screen: tapping it dials from a phone or softphone.
+                        <a className="phone" href={`tel:${order.customer_phone.replace(/[^+0-9]/g, '')}`}>
+                          {order.customer_phone}
+                        </a>
+                      ) : (
+                        <span className="phone-missing">no number</span>
+                      )}
+                    </td>
+                    <td>{order.city ?? '—'}</td>
+                    <td>
+                      <PaymentBadge mode={order.payment_mode} />
+                    </td>
+                    <td className="num">{formatMoney(order.total_amount)}</td>
+                    <td>
+                      <StatusBadge status={order.status} />
+                    </td>
+                    <td>
+                      <ConfirmationBadge status={order.confirmation_status} />
+                    </td>
+                    <td>
+                      <Attempts
+                        count={order.call_attempts}
+                        settled={SETTLED.has(order.confirmation_status)}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="table-foot">
+              <span>
+                Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + orders.length} of {total}
+              </span>
+              <span className="spacer" style={{ flex: 1 }} />
+              <span>
+                {page > 1 ? <Link href={query({ page: String(page - 1) })}>Previous</Link> : null}
+                {total > page * PAGE_SIZE ? (
+                  <>
+                    {page > 1 ? ' · ' : ''}
+                    <Link href={query({ page: String(page + 1) })}>Next</Link>
+                  </>
+                ) : null}
+              </span>
+            </div>
+          </>
+        )}
+      </div>
+    </>
+  );
+}

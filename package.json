@@ -1,0 +1,52 @@
+{
+  "name": "shopdeck-order-confirmation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order-confirmation dashboard for Indian D2C sellers on ShopDeck, built on ShopDeck's MCP server.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "discover": "tsx src/discover.ts",
+    "discover:mock": "tsx src/discover.ts --mock --out=discovery/mock",
+    "login": "tsx src/login.ts",
+    "mock-server": "tsx src/mock/mock-shopdeck-server.ts",
+    "typecheck": "tsc --noEmit",
+    "report": "tsx src/render-report.ts",
+    "report:serve": "tsx src/render-report.ts --serve",
+    "sync": "tsx src/sync.ts",
+    "sync:watch": "tsx src/sync.ts --watch",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "dev:mock": "USE_MOCK=1 next dev",
+    "sync:mock": "USE_MOCK=1 tsx src/sync.ts",
+    "test:voice": "node scripts/test-voice-webhook.mjs",
+    "call": "tsx src/call.ts",
+    "wa:login": "tsx src/whatsapp.ts --login",
+    "wa:send": "tsx src/whatsapp.ts",
+    "wa:watch": "tsx src/whatsapp.ts --watch --confirm",
+    "test-order": "tsx src/seed-test-order.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "baileys": "^7.2.3",
+    "dotenv": "^18.0.10",
+    "lucide-react": "^1.92.0",
+    "next": "^16.5.1",
+    "qrcode-terminal": "^0.12.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode-terminal": "^0.12.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "marked": "^18.4.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

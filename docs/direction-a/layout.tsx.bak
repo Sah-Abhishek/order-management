@@ -1,0 +1,38 @@
+import type { ReactNode } from 'react';
+import { DM_Sans, IBM_Plex_Mono } from 'next/font/google';
+
+import './globals.css';
+
+/**
+ * Type is chosen for the character in the design direction: quick, plain-spoken,
+ * a little warm. DM Sans carries that without being chatty; Plex Mono sets the
+ * figures, which a seller reads all day and must line up in a column.
+ */
+const sans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+export const metadata = {
+  title: 'ShopDeck order confirmation',
+  description: 'Order confirmation dashboard for a ShopDeck seller',
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>
+        <div className="shell">{children}</div>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "tool": "search_orders",
+    "arguments": {
+      "query": "SD840000",
+      "limit": 14
+    },
+    "capturedAt": "2026-12-15T05:52:22.687Z",
+    "mode": "mock",
+    "transport": "streamable-http",
+    "isError": false,
+    "payloadKind": "json-text",
+    "maskNotice": "Customer PII in this file is masked by src/masking.ts. Phone numbers keep their last 4 digits, emails keep their domain, pincodes keep the first 3 digits, names keep initials, and street addresses are replaced entirely.",
+    "maskedPaths": []
+  },
+  "payload": {
+    "orders": [],
+    "matched": 0
+  },
+  "rawResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"orders\": [],\n  \"matched\": 0\n}"
+      }
+    ]
+  }
+}

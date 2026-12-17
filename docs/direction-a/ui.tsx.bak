@@ -1,0 +1,141 @@
+/**
+ * Presentational pieces shared by the dashboard pages.
+ *
+ * Tones are semantic only - positive, negative, notice - so colour always means
+ * something. The accent is reserved for the one figure the seller acts on.
+ */
+import type { ReactNode } from 'react';
+
+type Tone = 'positive' | 'negative' | 'notice' | 'neutral';
+
+export function Badge({ tone, children }: { tone: Tone; children: ReactNode }) {
+  return <span className={`badge badge-${tone}`}>{children}</span>;
+}
+
+/** ShopDeck's own order status, whose vocabulary we do not control. */
+export function StatusBadge({ status }: { status: string | null }) {
+  if (!status) return <Badge tone="neutral">unknown</Badge>;
+  const value = status.toLowerCase();
+  const tone: Tone = /cancel|rto|return|fail|undeliver/.test(value)
+    ? 'negative'
+    : /deliver|complete|paid/.test(value)
+      ? 'positive'
+      : /pending|new|created|enqueue|hold/.test(value)
+        ? 'notice'
+        : 'neutral';
+  return <Badge tone={tone}>{status.replace(/_/g, ' ')}</Badge>;
+}
+
+/** Our own confirmation status. */
+export function ConfirmationBadge({ status }: { status: string }) {
+  const tone: Tone =
+    status === 'confirmed'
+      ? 'positive'
+      : status === 'cancelled'
+        ? 'negative'
+        : status === 'pending'
+          ? 'notice'
+          : 'neutral';
+  return <Badge tone={tone}>{status}</Badge>;
+}
+
+export function PaymentBadge({ mode }: { mode: string | null }) {
+  if (!mode) return <Badge tone="neutral">-</Badge>;
+  return <Badge tone={mode.toUpperCase() === 'COD' ? 'notice' : 'positive'}>{mode}</Badge>;
+}
+
+export function StatCard({
+  label,
+  value,
+  sub,
+  accent,
+}: {
+  label: string;
+  value: ReactNode;
+  sub?: ReactNode;
+  accent?: boolean;
+}) {
+  return (
+    <div className={accent ? 'card card-accent' : 'card'}>
+      <div className="label">{label}</div>
+      <div className="value">{value}</div>
+      {sub ? <div className="sub">{sub}</div> : null}
+    </div>
+  );
+}
+
+/**
+ * The signature mark: one tick per call already made to this customer.
+ *
+ * Filled ticks are the calls; they go muted once the order is settled, so a
+ * glance down the column shows where the effort is still going.
+ */
+export function Attempts({ count, settled }: { count: number; settled?: boolean }) {
+  if (!count) return <span className="attempts"><span className="none">—</span></span>;
+  const shown = Math.min(count, 5);
+  return (
+    <span className="attempts" title={`${count} call attempt(s)`}>
+      {Array.from({ length: shown }, (_, index) => (
+        <i key={index} className={settled ? 'spent' : undefined} />
+      ))}
+      {count > shown ? <span className="none">+{count - shown}</span> : null}
+    </span>
+  );
+}
+
+/**
+ * Orders taken each hour of the seller's day, with the share still waiting for
+ * a call drawn in the accent. It answers the only scheduling question they
+ * have: when do the orders land, and how far behind am I?
+ */
+export function HourChart({
+  hours,
+}: {
+  hours: Array<{ hour: number; orders: number; pending: number }>;
+}) {
+  const width = 640;
+  const height = 160;
+  const peak = Math.max(1, ...hours.map((h) => h.orders));
+  const slot = width / hours.length;
+  const barWidth = slot - 4;
+
+  return (
+    <div>
+      <svg
+        className="chart"
+        viewBox={`0 0 ${width} ${height}`}
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`Orders by hour of the day, peaking at ${peak} orders in one hour`}
+      >
+        <line className="grid-line" x1="0" y1={height - 1} x2={width} y2={height - 1} />
+        {hours.map((entry, index) => {
+          const x = index * slot + 2;
+          const total = (entry.orders / peak) * (height - 8);
+          const pending = (entry.pending / peak) * (height - 8);
+          return (
+            <g key={entry.hour}>
+              <rect className="bar-total" x={x} y={height - total} width={barWidth} height={total} />
+              <rect
+                className="bar-pending"
+                x={x}
+                y={height - pending}
+                width={barWidth}
+                height={pending}
+              />
+            </g>
+          );
+        })}
+      </svg>
+      {/* Labels live in HTML, not in the SVG, so stretching the chart to the
+          panel width cannot distort the type. */}
+      <div className="chart-axis" aria-hidden="true">
+        {[0, 6, 12, 18, 23].map((hour) => (
+          <span key={hour} style={{ left: `${((hour + 0.5) / hours.length) * 100}%` }}>
+            {String(hour).padStart(2, '0')}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}

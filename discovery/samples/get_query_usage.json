@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "tool": "get_query_usage",
+    "arguments": {},
+    "capturedAt": "2026-12-15T06:26:29.974Z",
+    "mode": "live",
+    "transport": "streamable-http",
+    "isError": false,
+    "payloadKind": "json-text",
+    "maskNotice": "Customer PII in this file is masked by src/masking.ts. Phone numbers keep their last 4 digits, emails keep their domain, pincodes keep the first 3 digits, names keep initials, and street addresses are replaced entirely.",
+    "maskedPaths": []
+  },
+  "payload": {
+    "bytes_used": 20971520,
+    "bytes_used_readable": "20.00 MiB",
+    "bytes_limit": 53687091200,
+    "bytes_limit_readable": "50.00 GiB",
+    "bytes_remaining": 53666119680,
+    "bytes_remaining_readable": "49.98 GiB",
+    "bytes_usable": 53666119680,
+    "bytes_usable_readable": "49.98 GiB",
+    "can_run_query": true,
+    "min_bytes_per_query": 10485760,
+    "min_bytes_per_query_readable": "10.00 MiB",
+    "percent_used": 0.0391,
+    "window_seconds": 86400,
+    "resets_at": "2026-12-16T06:04:00.774Z",
+    "resets_at_readable": "11:34 am tomorrow (16 Dec)",
+    "seconds_until_reset": 85051
+  },
+  "rawResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"bytes_used\": 20971520,\n  \"bytes_used_readable\": \"20.00 MiB\",\n  \"bytes_limit\": 53687091200,\n  \"bytes_limit_readable\": \"50.00 GiB\",\n  \"bytes_remaining\": 53666119680,\n  \"bytes_remaining_readable\": \"49.98 GiB\",\n  \"bytes_usable\": 53666119680,\n  \"bytes_usable_readable\": \"49.98 GiB\",\n  \"can_run_query\": true,\n  \"min_bytes_per_query\": 10485760,\n  \"min_bytes_per_query_readable\": \"10.00 MiB\",\n  \"percent_used\": 0.0391,\n  \"window_seconds\": 86400,\n  \"resets_at\": \"2026-12-16T06:04:00.774Z\",\n  \"resets_at_readable\": \"11:34 am tomorrow (16 Dec)\",\n  \"seconds_until_reset\": 85051\n}"
+      }
+    ]
+  }
+}

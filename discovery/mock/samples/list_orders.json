@@ -1,0 +1,1094 @@
+{
+  "_meta": {
+    "tool": "list_orders",
+    "arguments": {
+      "date": "2026-12-15",
+      "limit": 14
+    },
+    "capturedAt": "2026-12-15T05:52:22.173Z",
+    "mode": "mock",
+    "transport": "streamable-http",
+    "isError": false,
+    "payloadKind": "json-text",
+    "maskNotice": "Customer PII in this file is masked by src/masking.ts. Phone numbers keep their last 4 digits, emails keep their domain, pincodes keep the first 3 digits, names keep initials, and street addresses are replaced entirely.",
+    "maskedPaths": [
+      {
+        "path": "$.orders[0].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[0].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[0].customer.alternate_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[0].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[0].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[0].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[0].shipping_address.address_line2",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[0].shipping_address.landmark",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[0].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[1].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[1].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[1].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[1].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[1].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[1].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[2].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[2].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[2].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[2].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[2].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[2].shipping_address.address_line2",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[2].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[3].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[3].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[3].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[3].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[3].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[3].shipping_address.landmark",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[3].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[4].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[4].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[4].customer.alternate_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[4].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[4].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[4].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[4].shipping_address.address_line2",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[4].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[5].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[5].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[5].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[5].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[5].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[5].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[6].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[6].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[6].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[6].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[6].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[6].shipping_address.address_line2",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[6].shipping_address.landmark",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[6].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[7].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[7].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[7].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[7].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[7].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[7].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[8].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[8].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[8].customer.alternate_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[8].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[8].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[8].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[8].shipping_address.address_line2",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[8].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[9].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[9].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[9].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[9].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[9].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[9].shipping_address.landmark",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[9].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[10].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[10].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[10].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[10].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[10].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[10].shipping_address.address_line2",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[10].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[11].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[11].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[11].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[11].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[11].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[11].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].customer.alternate_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].shipping_address.address_line2",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].shipping_address.landmark",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[12].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[13].customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[13].customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[13].customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[13].customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[13].shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.orders[13].shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      }
+    ]
+  },
+  "payload": {
+    "orders": [
+      {
+        "order_id": "SD840000",
+        "order_number": "#1001",
+        "created_at": "2026-12-15T03:30:00.000Z",
+        "updated_at": "2026-12-15T04:00:00.000Z",
+        "status": "delivered",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 1299,
+        "discount": 100,
+        "shipping_charge": 79,
+        "cod_charge": 49,
+        "total_amount": 1327,
+        "customer": {
+          "customer_id": "CUST4100",
+          "customer_name": "R*** S***",
+          "customer_phone": "+XXXXXXXX3210",
+          "alternate_phone": "+XXXXXXXX5678",
+          "email": "r***@example.in",
+          "whatsapp_number": "+XXXXXXXX3210"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 23 chars]",
+          "address_line2": "[masked address · 21 chars]",
+          "landmark": "[masked address · 16 chars]",
+          "city": "Jaipur",
+          "state": "Rajasthan",
+          "pincode": "302XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 83.7,
+        "source": "instagram_ad",
+        "notes": "Customer asked to deliver after 6pm",
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840013",
+        "order_number": "#1002",
+        "created_at": "2026-12-15T04:37:00.000Z",
+        "updated_at": "2026-12-15T05:07:00.000Z",
+        "status": "shipped",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 4398,
+        "discount": 0,
+        "shipping_charge": 0,
+        "cod_charge": 49,
+        "total_amount": 4447,
+        "customer": {
+          "customer_id": "CUST4101",
+          "customer_name": "P*** N***",
+          "customer_phone": "+XXXXXXXX3347",
+          "alternate_phone": null,
+          "email": "p***@example.in",
+          "whatsapp_number": "+XXXXXXXX3347"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 23 chars]",
+          "address_line2": null,
+          "landmark": null,
+          "city": "Indore",
+          "state": "Madhya Pradesh",
+          "pincode": "452XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 17.9,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840026",
+        "order_number": "#1003",
+        "created_at": "2026-12-15T05:44:00.000Z",
+        "updated_at": "2026-12-15T06:14:00.000Z",
+        "status": "pending",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 1798,
+        "discount": 0,
+        "shipping_charge": 0,
+        "cod_charge": 49,
+        "total_amount": 1847,
+        "customer": {
+          "customer_id": "CUST4102",
+          "customer_name": "I*** Q***",
+          "customer_phone": "+XXXXXXXX3484",
+          "alternate_phone": null,
+          "email": "i***@example.in",
+          "whatsapp_number": "+XXXXXXXX3484"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 23 chars]",
+          "address_line2": "[masked address · 21 chars]",
+          "landmark": null,
+          "city": "Surat",
+          "state": "Gujarat",
+          "pincode": "395XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 49.4,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840039",
+        "order_number": "#1004",
+        "created_at": "2026-12-15T06:51:00.000Z",
+        "updated_at": "2026-12-15T07:21:00.000Z",
+        "status": "pending",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 649,
+        "discount": 100,
+        "shipping_charge": 79,
+        "cod_charge": 49,
+        "total_amount": 677,
+        "customer": {
+          "customer_id": "CUST4103",
+          "customer_name": "A*** D***",
+          "customer_phone": "+XXXXXXXX3621",
+          "alternate_phone": null,
+          "email": "a***@example.in",
+          "whatsapp_number": "+XXXXXXXX3621"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 23 chars]",
+          "address_line2": null,
+          "landmark": "[masked address · 16 chars]",
+          "city": "Kanpur",
+          "state": "Uttar Pradesh",
+          "pincode": "208XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 11.5,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840052",
+        "order_number": "#1005",
+        "created_at": "2026-12-15T07:58:00.000Z",
+        "updated_at": "2026-12-15T08:28:00.000Z",
+        "status": "rto",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 1299,
+        "discount": 0,
+        "shipping_charge": 79,
+        "cod_charge": 49,
+        "total_amount": 1427,
+        "customer": {
+          "customer_id": "CUST4104",
+          "customer_name": "V*** C***",
+          "customer_phone": "+XXXXXXXX3758",
+          "alternate_phone": "+XXXXXXXX5682",
+          "email": "v***@example.in",
+          "whatsapp_number": "+XXXXXXXX3758"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 23 chars]",
+          "address_line2": "[masked address · 21 chars]",
+          "landmark": null,
+          "city": "Coimbatore",
+          "state": "Tamil Nadu",
+          "pincode": "641XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 8.2,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840065",
+        "order_number": "#1006",
+        "created_at": "2026-12-15T09:05:00.000Z",
+        "updated_at": "2026-12-15T09:35:00.000Z",
+        "status": "confirmed",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 2199,
+        "discount": 0,
+        "shipping_charge": 0,
+        "cod_charge": 49,
+        "total_amount": 2248,
+        "customer": {
+          "customer_id": "CUST4105",
+          "customer_name": "M*** P***",
+          "customer_phone": "+XXXXXXXX3895",
+          "alternate_phone": null,
+          "email": "m***@example.in",
+          "whatsapp_number": "+XXXXXXXX3895"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 23 chars]",
+          "address_line2": null,
+          "landmark": null,
+          "city": "Patna",
+          "state": "Bihar",
+          "pincode": "800XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 92.3,
+        "source": "instagram_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840078",
+        "order_number": "#1007",
+        "created_at": "2026-12-15T10:12:00.000Z",
+        "updated_at": "2026-12-15T10:42:00.000Z",
+        "status": "pending",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 1798,
+        "discount": 100,
+        "shipping_charge": 0,
+        "cod_charge": 49,
+        "total_amount": 1747,
+        "customer": {
+          "customer_id": "CUST4106",
+          "customer_name": "R*** S***",
+          "customer_phone": "+XXXXXXXX4032",
+          "alternate_phone": null,
+          "email": "r***@example.in",
+          "whatsapp_number": "+XXXXXXXX4032"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 23 chars]",
+          "address_line2": "[masked address · 21 chars]",
+          "landmark": "[masked address · 16 chars]",
+          "city": "Jaipur",
+          "state": "Rajasthan",
+          "pincode": "302XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 43.4,
+        "source": "google_ad",
+        "notes": "Customer asked to deliver after 6pm",
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840091",
+        "order_number": "#1008",
+        "created_at": "2026-12-15T11:19:00.000Z",
+        "updated_at": "2026-12-15T11:49:00.000Z",
+        "status": "confirmed",
+        "payment_mode": "PREPAID",
+        "payment_status": "paid",
+        "currency": "INR",
+        "order_value": 1298,
+        "discount": 0,
+        "shipping_charge": 79,
+        "cod_charge": 0,
+        "total_amount": 1377,
+        "customer": {
+          "customer_id": "CUST4107",
+          "customer_name": "P*** N***",
+          "customer_phone": "+XXXXXXXX4169",
+          "alternate_phone": null,
+          "email": "p***@example.in",
+          "whatsapp_number": "+XXXXXXXX4169"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 24 chars]",
+          "address_line2": null,
+          "landmark": null,
+          "city": "Indore",
+          "state": "Madhya Pradesh",
+          "pincode": "452XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 26.9,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840104",
+        "order_number": "#1009",
+        "created_at": "2026-12-15T12:26:00.000Z",
+        "updated_at": "2026-12-15T12:56:00.000Z",
+        "status": "confirmed",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 1299,
+        "discount": 0,
+        "shipping_charge": 79,
+        "cod_charge": 49,
+        "total_amount": 1427,
+        "customer": {
+          "customer_id": "CUST4108",
+          "customer_name": "I*** Q***",
+          "customer_phone": "+XXXXXXXX4306",
+          "alternate_phone": "+XXXXXXXX5686",
+          "email": "i***@example.in",
+          "whatsapp_number": "+XXXXXXXX4306"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 24 chars]",
+          "address_line2": "[masked address · 21 chars]",
+          "landmark": null,
+          "city": "Surat",
+          "state": "Gujarat",
+          "pincode": "395XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 66.1,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840117",
+        "order_number": "#1010",
+        "created_at": "2026-12-15T12:33:00.000Z",
+        "updated_at": "2026-12-15T13:03:00.000Z",
+        "status": "cancelled",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 4398,
+        "discount": 100,
+        "shipping_charge": 0,
+        "cod_charge": 49,
+        "total_amount": 4347,
+        "customer": {
+          "customer_id": "CUST4109",
+          "customer_name": "A*** D***",
+          "customer_phone": "+XXXXXXXX4443",
+          "alternate_phone": null,
+          "email": "a***@example.in",
+          "whatsapp_number": "+XXXXXXXX4443"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 24 chars]",
+          "address_line2": null,
+          "landmark": "[masked address · 16 chars]",
+          "city": "Kanpur",
+          "state": "Uttar Pradesh",
+          "pincode": "208XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 39.6,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840130",
+        "order_number": "#1011",
+        "created_at": "2026-12-15T03:40:00.000Z",
+        "updated_at": "2026-12-15T04:10:00.000Z",
+        "status": "rto",
+        "payment_mode": "PREPAID",
+        "payment_status": "paid",
+        "currency": "INR",
+        "order_value": 899,
+        "discount": 0,
+        "shipping_charge": 79,
+        "cod_charge": 0,
+        "total_amount": 978,
+        "customer": {
+          "customer_id": "CUST4110",
+          "customer_name": "V*** C***",
+          "customer_phone": "+XXXXXXXX4580",
+          "alternate_phone": null,
+          "email": "v***@example.in",
+          "whatsapp_number": "+XXXXXXXX4580"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 24 chars]",
+          "address_line2": "[masked address · 21 chars]",
+          "landmark": null,
+          "city": "Coimbatore",
+          "state": "Tamil Nadu",
+          "pincode": "641XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 23.1,
+        "source": "instagram_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840143",
+        "order_number": "#1012",
+        "created_at": "2026-12-15T04:47:00.000Z",
+        "updated_at": "2026-12-15T05:17:00.000Z",
+        "status": "confirmed",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 649,
+        "discount": 0,
+        "shipping_charge": 79,
+        "cod_charge": 49,
+        "total_amount": 777,
+        "customer": {
+          "customer_id": "CUST4111",
+          "customer_name": "M*** P***",
+          "customer_phone": "+XXXXXXXX4717",
+          "alternate_phone": null,
+          "email": "m***@example.in",
+          "whatsapp_number": "+XXXXXXXX4717"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 24 chars]",
+          "address_line2": null,
+          "landmark": null,
+          "city": "Patna",
+          "state": "Bihar",
+          "pincode": "800XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 6.6,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840156",
+        "order_number": "#1013",
+        "created_at": "2026-12-15T05:54:00.000Z",
+        "updated_at": "2026-12-15T06:24:00.000Z",
+        "status": "confirmed",
+        "payment_mode": "PREPAID",
+        "payment_status": "paid",
+        "currency": "INR",
+        "order_value": 2598,
+        "discount": 100,
+        "shipping_charge": 0,
+        "cod_charge": 0,
+        "total_amount": 2498,
+        "customer": {
+          "customer_id": "CUST4112",
+          "customer_name": "R*** S***",
+          "customer_phone": "+XXXXXXXX4854",
+          "alternate_phone": "+XXXXXXXX5690",
+          "email": "r***@example.in",
+          "whatsapp_number": "+XXXXXXXX4854"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 24 chars]",
+          "address_line2": "[masked address · 21 chars]",
+          "landmark": "[masked address · 16 chars]",
+          "city": "Jaipur",
+          "state": "Rajasthan",
+          "pincode": "302XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 96.1,
+        "source": "google_ad",
+        "notes": "Customer asked to deliver after 6pm",
+        "item_count": 1
+      },
+      {
+        "order_id": "SD840169",
+        "order_number": "#1014",
+        "created_at": "2026-12-15T07:01:00.000Z",
+        "updated_at": "2026-12-15T07:31:00.000Z",
+        "status": "cancelled",
+        "payment_mode": "COD",
+        "payment_status": "pending",
+        "currency": "INR",
+        "order_value": 2199,
+        "discount": 0,
+        "shipping_charge": 0,
+        "cod_charge": 49,
+        "total_amount": 2248,
+        "customer": {
+          "customer_id": "CUST4113",
+          "customer_name": "P*** N***",
+          "customer_phone": "+XXXXXXXX4991",
+          "alternate_phone": null,
+          "email": "p***@example.in",
+          "whatsapp_number": "+XXXXXXXX4991"
+        },
+        "shipping_address": {
+          "address_line1": "[masked address · 24 chars]",
+          "address_line2": null,
+          "landmark": null,
+          "city": "Indore",
+          "state": "Madhya Pradesh",
+          "pincode": "452XXX",
+          "country": "India"
+        },
+        "store": {
+          "store_id": "STORE-9042",
+          "store_name": "Indie Threads"
+        },
+        "rto_risk_score": 89,
+        "source": "google_ad",
+        "notes": null,
+        "item_count": 1
+      }
+    ],
+    "pagination": {
+      "total_count": 14,
+      "returned": 14,
+      "next_cursor": null
+    }
+  },
+  "rawResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"orders\": [\n    {\n      \"order_id\": \"SD840000\",\n      \"order_number\": \"#1001\",\n      \"created_at\": \"2026-12-15T03:30:00.000Z\",\n      \"updated_at\": \"2026-12-15T04:00:00.000Z\",\n      \"status\": \"delivered\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 1299,\n      \"discount\": 100,\n      \"shipping_charge\": 79,\n      \"cod_charge\": 49,\n      \"total_amount\": 1327,\n      \"customer\": {\n        \"customer_id\": \"CUST4100\",\n        \"customer_name\": \"R*** S***\",\n        \"customer_phone\": \"+XXXXXXXX3210\",\n        \"alternate_phone\": \"+XXXXXXXX5678\",\n        \"email\": \"r***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX3210\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 23 chars]\",\n        \"address_line2\": \"[masked address · 21 chars]\",\n        \"landmark\": \"[masked address · 16 chars]\",\n        \"city\": \"Jaipur\",\n        \"state\": \"Rajasthan\",\n        \"pincode\": \"302XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 83.7,\n      \"source\": \"instagram_ad\",\n      \"notes\": \"Customer asked to deliver after 6pm\",\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840013\",\n      \"order_number\": \"#1002\",\n      \"created_at\": \"2026-12-15T04:37:00.000Z\",\n      \"updated_at\": \"2026-12-15T05:07:00.000Z\",\n      \"status\": \"shipped\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 4398,\n      \"discount\": 0,\n      \"shipping_charge\": 0,\n      \"cod_charge\": 49,\n      \"total_amount\": 4447,\n      \"customer\": {\n        \"customer_id\": \"CUST4101\",\n        \"customer_name\": \"P*** N***\",\n        \"customer_phone\": \"+XXXXXXXX3347\",\n        \"alternate_phone\": null,\n        \"email\": \"p***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX3347\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 23 chars]\",\n        \"address_line2\": null,\n        \"landmark\": null,\n        \"city\": \"Indore\",\n        \"state\": \"Madhya Pradesh\",\n        \"pincode\": \"452XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 17.9,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840026\",\n      \"order_number\": \"#1003\",\n      \"created_at\": \"2026-12-15T05:44:00.000Z\",\n      \"updated_at\": \"2026-12-15T06:14:00.000Z\",\n      \"status\": \"pending\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 1798,\n      \"discount\": 0,\n      \"shipping_charge\": 0,\n      \"cod_charge\": 49,\n      \"total_amount\": 1847,\n      \"customer\": {\n        \"customer_id\": \"CUST4102\",\n        \"customer_name\": \"I*** Q***\",\n        \"customer_phone\": \"+XXXXXXXX3484\",\n        \"alternate_phone\": null,\n        \"email\": \"i***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX3484\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 23 chars]\",\n        \"address_line2\": \"[masked address · 21 chars]\",\n        \"landmark\": null,\n        \"city\": \"Surat\",\n        \"state\": \"Gujarat\",\n        \"pincode\": \"395XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 49.4,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840039\",\n      \"order_number\": \"#1004\",\n      \"created_at\": \"2026-12-15T06:51:00.000Z\",\n      \"updated_at\": \"2026-12-15T07:21:00.000Z\",\n      \"status\": \"pending\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 649,\n      \"discount\": 100,\n      \"shipping_charge\": 79,\n      \"cod_charge\": 49,\n      \"total_amount\": 677,\n      \"customer\": {\n        \"customer_id\": \"CUST4103\",\n        \"customer_name\": \"A*** D***\",\n        \"customer_phone\": \"+XXXXXXXX3621\",\n        \"alternate_phone\": null,\n        \"email\": \"a***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX3621\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 23 chars]\",\n        \"address_line2\": null,\n        \"landmark\": \"[masked address · 16 chars]\",\n        \"city\": \"Kanpur\",\n        \"state\": \"Uttar Pradesh\",\n        \"pincode\": \"208XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 11.5,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840052\",\n      \"order_number\": \"#1005\",\n      \"created_at\": \"2026-12-15T07:58:00.000Z\",\n      \"updated_at\": \"2026-12-15T08:28:00.000Z\",\n      \"status\": \"rto\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 1299,\n      \"discount\": 0,\n      \"shipping_charge\": 79,\n      \"cod_charge\": 49,\n      \"total_amount\": 1427,\n      \"customer\": {\n        \"customer_id\": \"CUST4104\",\n        \"customer_name\": \"V*** C***\",\n        \"customer_phone\": \"+XXXXXXXX3758\",\n        \"alternate_phone\": \"+XXXXXXXX5682\",\n        \"email\": \"v***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX3758\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 23 chars]\",\n        \"address_line2\": \"[masked address · 21 chars]\",\n        \"landmark\": null,\n        \"city\": \"Coimbatore\",\n        \"state\": \"Tamil Nadu\",\n        \"pincode\": \"641XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 8.2,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840065\",\n      \"order_number\": \"#1006\",\n      \"created_at\": \"2026-12-15T09:05:00.000Z\",\n      \"updated_at\": \"2026-12-15T09:35:00.000Z\",\n      \"status\": \"confirmed\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 2199,\n      \"discount\": 0,\n      \"shipping_charge\": 0,\n      \"cod_charge\": 49,\n      \"total_amount\": 2248,\n      \"customer\": {\n        \"customer_id\": \"CUST4105\",\n        \"customer_name\": \"M*** P***\",\n        \"customer_phone\": \"+XXXXXXXX3895\",\n        \"alternate_phone\": null,\n        \"email\": \"m***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX3895\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 23 chars]\",\n        \"address_line2\": null,\n        \"landmark\": null,\n        \"city\": \"Patna\",\n        \"state\": \"Bihar\",\n        \"pincode\": \"800XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 92.3,\n      \"source\": \"instagram_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840078\",\n      \"order_number\": \"#1007\",\n      \"created_at\": \"2026-12-15T10:12:00.000Z\",\n      \"updated_at\": \"2026-12-15T10:42:00.000Z\",\n      \"status\": \"pending\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 1798,\n      \"discount\": 100,\n      \"shipping_charge\": 0,\n      \"cod_charge\": 49,\n      \"total_amount\": 1747,\n      \"customer\": {\n        \"customer_id\": \"CUST4106\",\n        \"customer_name\": \"R*** S***\",\n        \"customer_phone\": \"+XXXXXXXX4032\",\n        \"alternate_phone\": null,\n        \"email\": \"r***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX4032\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 23 chars]\",\n        \"address_line2\": \"[masked address · 21 chars]\",\n        \"landmark\": \"[masked address · 16 chars]\",\n        \"city\": \"Jaipur\",\n        \"state\": \"Rajasthan\",\n        \"pincode\": \"302XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 43.4,\n      \"source\": \"google_ad\",\n      \"notes\": \"Customer asked to deliver after 6pm\",\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840091\",\n      \"order_number\": \"#1008\",\n      \"created_at\": \"2026-12-15T11:19:00.000Z\",\n      \"updated_at\": \"2026-12-15T11:49:00.000Z\",\n      \"status\": \"confirmed\",\n      \"payment_mode\": \"PREPAID\",\n      \"payment_status\": \"paid\",\n      \"currency\": \"INR\",\n      \"order_value\": 1298,\n      \"discount\": 0,\n      \"shipping_charge\": 79,\n      \"cod_charge\": 0,\n      \"total_amount\": 1377,\n      \"customer\": {\n        \"customer_id\": \"CUST4107\",\n        \"customer_name\": \"P*** N***\",\n        \"customer_phone\": \"+XXXXXXXX4169\",\n        \"alternate_phone\": null,\n        \"email\": \"p***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX4169\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 24 chars]\",\n        \"address_line2\": null,\n        \"landmark\": null,\n        \"city\": \"Indore\",\n        \"state\": \"Madhya Pradesh\",\n        \"pincode\": \"452XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 26.9,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840104\",\n      \"order_number\": \"#1009\",\n      \"created_at\": \"2026-12-15T12:26:00.000Z\",\n      \"updated_at\": \"2026-12-15T12:56:00.000Z\",\n      \"status\": \"confirmed\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 1299,\n      \"discount\": 0,\n      \"shipping_charge\": 79,\n      \"cod_charge\": 49,\n      \"total_amount\": 1427,\n      \"customer\": {\n        \"customer_id\": \"CUST4108\",\n        \"customer_name\": \"I*** Q***\",\n        \"customer_phone\": \"+XXXXXXXX4306\",\n        \"alternate_phone\": \"+XXXXXXXX5686\",\n        \"email\": \"i***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX4306\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 24 chars]\",\n        \"address_line2\": \"[masked address · 21 chars]\",\n        \"landmark\": null,\n        \"city\": \"Surat\",\n        \"state\": \"Gujarat\",\n        \"pincode\": \"395XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 66.1,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840117\",\n      \"order_number\": \"#1010\",\n      \"created_at\": \"2026-12-15T12:33:00.000Z\",\n      \"updated_at\": \"2026-12-15T13:03:00.000Z\",\n      \"status\": \"cancelled\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 4398,\n      \"discount\": 100,\n      \"shipping_charge\": 0,\n      \"cod_charge\": 49,\n      \"total_amount\": 4347,\n      \"customer\": {\n        \"customer_id\": \"CUST4109\",\n        \"customer_name\": \"A*** D***\",\n        \"customer_phone\": \"+XXXXXXXX4443\",\n        \"alternate_phone\": null,\n        \"email\": \"a***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX4443\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 24 chars]\",\n        \"address_line2\": null,\n        \"landmark\": \"[masked address · 16 chars]\",\n        \"city\": \"Kanpur\",\n        \"state\": \"Uttar Pradesh\",\n        \"pincode\": \"208XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 39.6,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840130\",\n      \"order_number\": \"#1011\",\n      \"created_at\": \"2026-12-15T03:40:00.000Z\",\n      \"updated_at\": \"2026-12-15T04:10:00.000Z\",\n      \"status\": \"rto\",\n      \"payment_mode\": \"PREPAID\",\n      \"payment_status\": \"paid\",\n      \"currency\": \"INR\",\n      \"order_value\": 899,\n      \"discount\": 0,\n      \"shipping_charge\": 79,\n      \"cod_charge\": 0,\n      \"total_amount\": 978,\n      \"customer\": {\n        \"customer_id\": \"CUST4110\",\n        \"customer_name\": \"V*** C***\",\n        \"customer_phone\": \"+XXXXXXXX4580\",\n        \"alternate_phone\": null,\n        \"email\": \"v***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX4580\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 24 chars]\",\n        \"address_line2\": \"[masked address · 21 chars]\",\n        \"landmark\": null,\n        \"city\": \"Coimbatore\",\n        \"state\": \"Tamil Nadu\",\n        \"pincode\": \"641XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 23.1,\n      \"source\": \"instagram_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840143\",\n      \"order_number\": \"#1012\",\n      \"created_at\": \"2026-12-15T04:47:00.000Z\",\n      \"updated_at\": \"2026-12-15T05:17:00.000Z\",\n      \"status\": \"confirmed\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 649,\n      \"discount\": 0,\n      \"shipping_charge\": 79,\n      \"cod_charge\": 49,\n      \"total_amount\": 777,\n      \"customer\": {\n        \"customer_id\": \"CUST4111\",\n        \"customer_name\": \"M*** P***\",\n        \"customer_phone\": \"+XXXXXXXX4717\",\n        \"alternate_phone\": null,\n        \"email\": \"m***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX4717\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 24 chars]\",\n        \"address_line2\": null,\n        \"landmark\": null,\n        \"city\": \"Patna\",\n        \"state\": \"Bihar\",\n        \"pincode\": \"800XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 6.6,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840156\",\n      \"order_number\": \"#1013\",\n      \"created_at\": \"2026-12-15T05:54:00.000Z\",\n      \"updated_at\": \"2026-12-15T06:24:00.000Z\",\n      \"status\": \"confirmed\",\n      \"payment_mode\": \"PREPAID\",\n      \"payment_status\": \"paid\",\n      \"currency\": \"INR\",\n      \"order_value\": 2598,\n      \"discount\": 100,\n      \"shipping_charge\": 0,\n      \"cod_charge\": 0,\n      \"total_amount\": 2498,\n      \"customer\": {\n        \"customer_id\": \"CUST4112\",\n        \"customer_name\": \"R*** S***\",\n        \"customer_phone\": \"+XXXXXXXX4854\",\n        \"alternate_phone\": \"+XXXXXXXX5690\",\n        \"email\": \"r***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX4854\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 24 chars]\",\n        \"address_line2\": \"[masked address · 21 chars]\",\n        \"landmark\": \"[masked address · 16 chars]\",\n        \"city\": \"Jaipur\",\n        \"state\": \"Rajasthan\",\n        \"pincode\": \"302XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 96.1,\n      \"source\": \"google_ad\",\n      \"notes\": \"Customer asked to deliver after 6pm\",\n      \"item_count\": 1\n    },\n    {\n      \"order_id\": \"SD840169\",\n      \"order_number\": \"#1014\",\n      \"created_at\": \"2026-12-15T07:01:00.000Z\",\n      \"updated_at\": \"2026-12-15T07:31:00.000Z\",\n      \"status\": \"cancelled\",\n      \"payment_mode\": \"COD\",\n      \"payment_status\": \"pending\",\n      \"currency\": \"INR\",\n      \"order_value\": 2199,\n      \"discount\": 0,\n      \"shipping_charge\": 0,\n      \"cod_charge\": 49,\n      \"total_amount\": 2248,\n      \"customer\": {\n        \"customer_id\": \"CUST4113\",\n        \"customer_name\": \"P*** N***\",\n        \"customer_phone\": \"+XXXXXXXX4991\",\n        \"alternate_phone\": null,\n        \"email\": \"p***@example.in\",\n        \"whatsapp_number\": \"+XXXXXXXX4991\"\n      },\n      \"shipping_address\": {\n        \"address_line1\": \"[masked address · 24 chars]\",\n        \"address_line2\": null,\n        \"landmark\": null,\n        \"city\": \"Indore\",\n        \"state\": \"Madhya Pradesh\",\n        \"pincode\": \"452XXX\",\n        \"country\": \"India\"\n      },\n      \"store\": {\n        \"store_id\": \"STORE-9042\",\n        \"store_name\": \"Indie Threads\"\n      },\n      \"rto_risk_score\": 89,\n      \"source\": \"google_ad\",\n      \"notes\": null,\n      \"item_count\": 1\n    }\n  ],\n  \"pagination\": {\n    \"total_count\": 14,\n    \"returned\": 14,\n    \"next_cursor\": null\n  }\n}"
+      }
+    ]
+  }
+}

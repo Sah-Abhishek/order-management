@@ -1,0 +1,242 @@
+/**
+ * One order: every field ShopDeck returned, plus our confirmation workflow.
+ *
+ * The ShopDeck side is rendered from raw_json by flattening it, so no field is
+ * hidden just because the mapper does not know about it yet.
+ */
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import { getRepo } from '../../../src/db/index';
+import { CALL_OUTCOMES, CONFIRMATION_STATUSES } from '../../../src/db/schema';
+import { formatMoney, formatTimestamp } from '../../../src/dates';
+import { updateConfirmationAction } from '../../actions';
+import { ConfirmationBadge, PaymentBadge, StatusBadge } from '../../_components/ui';
+
+export const dynamic = 'force-dynamic';
+
+/** Flattens the stored payload into label/value rows for display. */
+function flattenForDisplay(node: unknown, prefix = '', depth = 0): Array<[string, string]> {
+  const rows: Array<[string, string]> = [];
+  if (depth > 5 || node === null || node === undefined) return rows;
+
+  if (Array.isArray(node)) {
+    if (node.length === 0) rows.push([prefix || 'items', '(empty)']);
+    node.forEach((item, index) => {
+      if (item !== null && typeof item === 'object') {
+        rows.push(...flattenForDisplay(item, `${prefix}[${index}]`, depth + 1));
+      } else {
+        rows.push([`${prefix}[${index}]`, String(item)]);
+      }
+    });
+    return rows;
+  }
+
+  if (typeof node === 'object') {
+    for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+      const label = prefix ? `${prefix}.${key}` : key;
+      if (value !== null && typeof value === 'object') {
+        rows.push(...flattenForDisplay(value, label, depth + 1));
+      } else {
+        rows.push([label, value === null ? '—' : String(value)]);
+      }
+    }
+    return rows;
+  }
+
+  rows.push([prefix, String(node)]);
+  return rows;
+}
+
+export default async function OrderDetailPage({
+  params,
+}: {
+  params: Promise<{ orderId: string }>;
+}) {
+  const { orderId } = await params;
+  const order = getRepo().getOrder(decodeURIComponent(orderId));
+  if (!order) notFound();
+
+  let raw: unknown = null;
+  let rawError: string | undefined;
+  try {
+    raw = JSON.parse(order.raw_json);
+  } catch (error) {
+    rawError = error instanceof Error ? error.message : String(error);
+  }
+  const rawRows = flattenForDisplay(raw);
+
+  return (
+    <>
+      <p className="back">
+        <Link href="/">← All orders</Link>
+      </p>
+
+      <header className="topbar">
+        <h1>
+          {order.order_number ?? order.order_id}{' '}
+          <span className="mono" style={{ color: 'var(--muted)', fontWeight: 400 }}>
+            {order.order_id}
+          </span>
+        </h1>
+        <div className="spacer" />
+        <StatusBadge status={order.status} />
+        <ConfirmationBadge status={order.confirmation_status} />
+      </header>
+
+      <div className="detail-cols">
+        <div>
+          <section className="panel">
+            <h2>Order</h2>
+            <dl className="pairs">
+              <dt>Placed</dt>
+              <dd>{formatTimestamp(order.created_at)}</dd>
+              <dt>Order date</dt>
+              <dd>{order.order_date ?? '—'}</dd>
+              <dt>ShopDeck status</dt>
+              <dd>
+                <StatusBadge status={order.status} />
+              </dd>
+              <dt>Payment</dt>
+              <dd>
+                <PaymentBadge mode={order.payment_mode} /> {order.payment_status ?? ''}
+              </dd>
+              <dt>Total</dt>
+              <dd>{formatMoney(order.total_amount)}</dd>
+              <dt>Items</dt>
+              <dd>{order.item_count ?? '—'}</dd>
+              <dt>Customer</dt>
+              <dd>{order.customer_name ?? '—'}</dd>
+              <dt>Phone</dt>
+              <dd className="mono">{order.customer_phone ?? '—'}</dd>
+              <dt>Location</dt>
+              <dd>{[order.city, order.state].filter(Boolean).join(', ') || '—'}</dd>
+              <dt>Last synced</dt>
+              <dd>
+                {formatTimestamp(order.last_synced_at)}
+                {order.source_tool ? ` · via ${order.source_tool}` : ''}
+              </dd>
+            </dl>
+          </section>
+
+          <section className="panel">
+            <h2>All ShopDeck fields ({rawRows.length})</h2>
+            {rawError ? (
+              <p className="panel-note">Stored payload could not be parsed: {rawError}</p>
+            ) : (
+              <dl className="pairs">
+                {rawRows.map(([label, value]) => (
+                  <div key={label} style={{ display: 'contents' }}>
+                    <dt className="mono">{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <details style={{ marginTop: '.9rem' }}>
+              <summary className="panel-note">Raw JSON</summary>
+              <pre className="raw-json">{order.raw_json}</pre>
+            </details>
+          </section>
+        </div>
+
+        <div>
+          <section className="panel">
+            <h2>Confirmation</h2>
+            <form action={updateConfirmationAction}>
+              <input type="hidden" name="order_id" value={order.order_id} />
+              <div className="form-grid">
+                <div className="field">
+                  <label htmlFor="confirmation_status">Status</label>
+                  <select
+                    id="confirmation_status"
+                    name="confirmation_status"
+                    defaultValue={order.confirmation_status}
+                  >
+                    {CONFIRMATION_STATUSES.map((value) => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="call_outcome">Call outcome</label>
+                  <select id="call_outcome" name="call_outcome" defaultValue={order.call_outcome ?? ''}>
+                    <option value="">—</option>
+                    {CALL_OUTCOMES.map((value) => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="call_attempts">Call attempts</label>
+                  <input
+                    id="call_attempts"
+                    name="call_attempts"
+                    type="number"
+                    min={0}
+                    step={1}
+                    defaultValue={order.call_attempts}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="whatsapp_number">WhatsApp number</label>
+                  <input
+                    id="whatsapp_number"
+                    name="whatsapp_number"
+                    defaultValue={order.whatsapp_number ?? ''}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="offer_given">Offer given</label>
+                  <input
+                    id="offer_given"
+                    name="offer_given"
+                    placeholder="e.g. 10% off, free shipping"
+                    defaultValue={order.offer_given ?? ''}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="advance_amount">Advance amount (₹)</label>
+                  <input
+                    id="advance_amount"
+                    name="advance_amount"
+                    type="number"
+                    min={0}
+                    step="1"
+                    defaultValue={order.advance_amount ?? ''}
+                  />
+                </div>
+                <div className="wide checkline">
+                  <input
+                    id="advance_paid"
+                    name="advance_paid"
+                    type="checkbox"
+                    defaultChecked={order.advance_paid === 1}
+                  />
+                  <label htmlFor="advance_paid">Advance paid</label>
+                </div>
+                <div className="field wide">
+                  <label htmlFor="notes">Notes</label>
+                  <textarea id="notes" name="notes" defaultValue={order.notes ?? ''} />
+                </div>
+              </div>
+              <div style={{ marginTop: '.9rem' }}>
+                <button className="btn btn-primary" type="submit">
+                  Save confirmation
+                </button>
+              </div>
+            </form>
+            <p className="panel-note">
+              These fields are ours, not ShopDeck&apos;s. Sync never overwrites them.
+              {order.updated_at ? ` Last edited ${formatTimestamp(order.updated_at)}.` : ''}
+            </p>
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}

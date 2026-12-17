@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "tool": "get_order_summary",
+    "arguments": {
+      "date": "2026-12-15"
+    },
+    "capturedAt": "2026-12-15T05:52:22.942Z",
+    "mode": "mock",
+    "transport": "streamable-http",
+    "isError": false,
+    "payloadKind": "json-text",
+    "maskNotice": "Customer PII in this file is masked by src/masking.ts. Phone numbers keep their last 4 digits, emails keep their domain, pincodes keep the first 3 digits, names keep initials, and street addresses are replaced entirely.",
+    "maskedPaths": []
+  },
+  "payload": {
+    "date": "2026-12-15",
+    "total_orders": 14,
+    "cod_orders": 11,
+    "prepaid_orders": 3,
+    "total_value": 27372,
+    "by_status": {
+      "delivered": 1,
+      "shipped": 1,
+      "pending": 3,
+      "rto": 2,
+      "confirmed": 5,
+      "cancelled": 2
+    }
+  },
+  "rawResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"date\": \"2026-12-15\",\n  \"total_orders\": 14,\n  \"cod_orders\": 11,\n  \"prepaid_orders\": 3,\n  \"total_value\": 27372,\n  \"by_status\": {\n    \"delivered\": 1,\n    \"shipped\": 1,\n    \"pending\": 3,\n    \"rto\": 2,\n    \"confirmed\": 5,\n    \"cancelled\": 2\n  }\n}"
+      }
+    ]
+  }
+}

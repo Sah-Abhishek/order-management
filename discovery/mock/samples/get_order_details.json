@@ -1,0 +1,179 @@
+{
+  "_meta": {
+    "tool": "get_order_details",
+    "arguments": {
+      "order_id": "SD840000"
+    },
+    "capturedAt": "2026-12-15T05:52:22.433Z",
+    "mode": "mock",
+    "transport": "streamable-http",
+    "isError": false,
+    "payloadKind": "structuredContent",
+    "maskNotice": "Customer PII in this file is masked by src/masking.ts. Phone numbers keep their last 4 digits, emails keep their domain, pincodes keep the first 3 digits, names keep initials, and street addresses are replaced entirely.",
+    "maskedPaths": [
+      {
+        "path": "$.customer.customer_name",
+        "category": "name",
+        "reason": "key"
+      },
+      {
+        "path": "$.customer.customer_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.customer.alternate_phone",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.customer.email",
+        "category": "email",
+        "reason": "key"
+      },
+      {
+        "path": "$.customer.whatsapp_number",
+        "category": "phone",
+        "reason": "key"
+      },
+      {
+        "path": "$.shipping_address.address_line1",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.shipping_address.address_line2",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.shipping_address.landmark",
+        "category": "address",
+        "reason": "key"
+      },
+      {
+        "path": "$.shipping_address.pincode",
+        "category": "pincode",
+        "reason": "key"
+      }
+    ]
+  },
+  "payload": {
+    "order_id": "SD840000",
+    "order_number": "#1001",
+    "created_at": "2026-12-15T03:30:00.000Z",
+    "updated_at": "2026-12-15T04:00:00.000Z",
+    "status": "delivered",
+    "payment_mode": "COD",
+    "payment_status": "pending",
+    "currency": "INR",
+    "order_value": 1299,
+    "discount": 100,
+    "shipping_charge": 79,
+    "cod_charge": 49,
+    "total_amount": 1327,
+    "customer": {
+      "customer_id": "CUST4100",
+      "customer_name": "R*** S***",
+      "customer_phone": "+XXXXXXXX3210",
+      "alternate_phone": "+XXXXXXXX5678",
+      "email": "r***@example.in",
+      "whatsapp_number": "+XXXXXXXX3210"
+    },
+    "shipping_address": {
+      "address_line1": "[masked address · 23 chars]",
+      "address_line2": "[masked address · 21 chars]",
+      "landmark": "[masked address · 16 chars]",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "pincode": "302XXX",
+      "country": "India"
+    },
+    "items": [
+      {
+        "sku": "KUR-CTN-001",
+        "product_name": "Cotton Anarkali Kurta",
+        "variant": "M / Navy",
+        "quantity": 1,
+        "unit_price": 1299,
+        "total_price": 1299
+      }
+    ],
+    "shipment": {
+      "awb_number": "AWB9900000",
+      "courier": "Delhivery",
+      "shipment_status": null,
+      "expected_delivery_date": null
+    },
+    "store": {
+      "store_id": "STORE-9042",
+      "store_name": "Indie Threads"
+    },
+    "rto_risk_score": 83.7,
+    "source": "instagram_ad",
+    "notes": "Customer asked to deliver after 6pm"
+  },
+  "rawResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"order_id\": \"SD840000\",\n  \"order_number\": \"#1001\",\n  \"created_at\": \"2026-12-15T03:30:00.000Z\",\n  \"updated_at\": \"2026-12-15T04:00:00.000Z\",\n  \"status\": \"delivered\",\n  \"payment_mode\": \"COD\",\n  \"payment_status\": \"pending\",\n  \"currency\": \"INR\",\n  \"order_value\": 1299,\n  \"discount\": 100,\n  \"shipping_charge\": 79,\n  \"cod_charge\": 49,\n  \"total_amount\": 1327,\n  \"customer\": {\n    \"customer_id\": \"CUST4100\",\n    \"customer_name\": \"R*** S***\",\n    \"customer_phone\": \"+XXXXXXXX3210\",\n    \"alternate_phone\": \"+XXXXXXXX5678\",\n    \"email\": \"r***@example.in\",\n    \"whatsapp_number\": \"+XXXXXXXX3210\"\n  },\n  \"shipping_address\": {\n    \"address_line1\": \"[masked address · 23 chars]\",\n    \"address_line2\": \"[masked address · 21 chars]\",\n    \"landmark\": \"[masked address · 16 chars]\",\n    \"city\": \"Jaipur\",\n    \"state\": \"Rajasthan\",\n    \"pincode\": \"302XXX\",\n    \"country\": \"India\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"KUR-CTN-001\",\n      \"product_name\": \"Cotton Anarkali Kurta\",\n      \"variant\": \"M / Navy\",\n      \"quantity\": 1,\n      \"unit_price\": 1299,\n      \"total_price\": 1299\n    }\n  ],\n  \"shipment\": {\n    \"awb_number\": \"AWB9900000\",\n    \"courier\": \"Delhivery\",\n    \"shipment_status\": null,\n    \"expected_delivery_date\": null\n  },\n  \"store\": {\n    \"store_id\": \"STORE-9042\",\n    \"store_name\": \"Indie Threads\"\n  },\n  \"rto_risk_score\": 83.7,\n  \"source\": \"instagram_ad\",\n  \"notes\": \"Customer asked to deliver after 6pm\"\n}"
+      }
+    ],
+    "structuredContent": {
+      "order_id": "SD840000",
+      "order_number": "#1001",
+      "created_at": "2026-12-15T03:30:00.000Z",
+      "updated_at": "2026-12-15T04:00:00.000Z",
+      "status": "delivered",
+      "payment_mode": "COD",
+      "payment_status": "pending",
+      "currency": "INR",
+      "order_value": 1299,
+      "discount": 100,
+      "shipping_charge": 79,
+      "cod_charge": 49,
+      "total_amount": 1327,
+      "customer": {
+        "customer_id": "CUST4100",
+        "customer_name": "R*** S***",
+        "customer_phone": "+XXXXXXXX3210",
+        "alternate_phone": "+XXXXXXXX5678",
+        "email": "r***@example.in",
+        "whatsapp_number": "+XXXXXXXX3210"
+      },
+      "shipping_address": {
+        "address_line1": "[masked address · 23 chars]",
+        "address_line2": "[masked address · 21 chars]",
+        "landmark": "[masked address · 16 chars]",
+        "city": "Jaipur",
+        "state": "Rajasthan",
+        "pincode": "302XXX",
+        "country": "India"
+      },
+      "items": [
+        {
+          "sku": "KUR-CTN-001",
+          "product_name": "Cotton Anarkali Kurta",
+          "variant": "M / Navy",
+          "quantity": 1,
+          "unit_price": 1299,
+          "total_price": 1299
+        }
+      ],
+      "shipment": {
+        "awb_number": "AWB9900000",
+        "courier": "Delhivery",
+        "shipment_status": null,
+        "expected_delivery_date": null
+      },
+      "store": {
+        "store_id": "STORE-9042",
+        "store_name": "Indie Threads"
+      },
+      "rto_risk_score": 83.7,
+      "source": "instagram_ad",
+      "notes": "Customer asked to deliver after 6pm"
+    }
+  }
+}

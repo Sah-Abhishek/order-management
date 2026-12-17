@@ -1,0 +1,37 @@
+# --- Secrets: never commit ---
+.env
+.env.local
+.env.*.local
+*.pem
+.oauth-tokens.json
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+.npm/
+
+# --- Build output ---
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# --- Local data (Phase 2) ---
+data/
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# --- Editor / OS ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# NOTE: discovery/ IS committed on purpose - every saved sample is PII-masked
+# by src/masking.ts before it is written, and Phase 2's mock mode reads it.
+
+# WhatsApp session - these ARE the login credentials
+data/whatsapp-auth/
